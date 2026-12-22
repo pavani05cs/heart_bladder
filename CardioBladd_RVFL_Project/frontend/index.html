@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CardioBladd-RVFL | Explainable Clinical Decision Support System</title>
+  <meta name="description" content="Random Vector Functional Links (RVFL) clinical decision support system for heart disease and bladder cancer diagnosis based on published research by M. Mounika, Pavani Ravulapalli, et al.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Top Sticky Clinical Navigation -->
+  <header class="navbar">
+    <div class="nav-brand" onclick="App.switchTab('home')">
+      <div class="brand-icon-box">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>CardioBladd RVFL</h1>
+        <span>Clinical AI Decision Support</span>
+      </div>
+    </div>
+
+    <ul class="nav-links">
+      <li class="nav-item">
+        <button type="button" class="active" data-tab="home">
+          <span>🏠 Home</span>
+        </button>
+      </li>
+      <li class="nav-item">
+        <button type="button" data-tab="prediction">
+          <span>🔬 CDSS Studio</span>
+        </button>
+      </li>
+      <li class="nav-item">
+        <button type="button" data-tab="dashboard">
+          <span>📊 Analytics</span>
+        </button>
+      </li>
+      <li class="nav-item">
+        <button type="button" data-tab="history">
+          <span>📁 Patient Records</span>
+        </button>
+      </li>
+      <li class="nav-item">
+        <button type="button" data-tab="about">
+          <span>📜 Research Paper</span>
+        </button>
+      </li>
+    </ul>
+
+    <div class="nav-actions">
+      <div class="system-status-pill" title="RVFL Core Engine Operational">
+        <div class="pulse-dot"></div>
+        <span>RVFL 98.54% Heart | 86.54% Bladder</span>
+      </div>
+
+      <button type="button" class="btn-outline" id="btnNavLogin" style="padding: 0.42rem 0.9rem; font-size: 0.84rem;">
+        Login
+      </button>
+      <button type="button" class="btn-primary" id="btnNavSignup" style="padding: 0.42rem 0.9rem; font-size: 0.84rem;">
+        Sign Up
+      </button>
+
+      <div class="user-profile-badge" id="btnNavAuth" title="Click to manage account or switch researcher">
+        <div class="user-avatar" id="navUserAvatar">PR</div>
+        <div class="user-meta-name" id="navUserName">Pavani Ravulapalli</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- ====================================================================
+         SECTION 1: HOME
+         ==================================================================== -->
+    <section id="homeView" class="page-view active">
+      <div class="hero-section">
+        <div class="paper-badge">
+          <span>📄 Published IEEE / Springer Research Implementation</span>
+        </div>
+        <h1 class="hero-title">
+          Randomized Explainable Machine Learning for <span class="highlight">Efficient Medical Diagnosis</span>
+        </h1>
+        <p class="hero-subtitle">
+          An advanced Clinical Decision Support System implementing Random Vector Functional Links (RVFL) with randomized hidden nodes and direct skip connections for the rapid, high-accuracy detection of <strong>Bladder Cancer (86.54%)</strong> and <strong>Heart Disease (98.54%)</strong>.
+        </p>
+
+        <div class="hero-cta-group">
+          <button class="btn-primary" data-action="goto-prediction" data-disease="heart">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <span>Launch Heart Disease Diagnosis</span>
+          </button>
+          <button class="btn-secondary" data-action="goto-prediction" data-disease="bladder">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
+            <span>Launch Bladder Cancer Diagnosis</span>
+          </button>
+          <button class="btn-outline" onclick="App.switchTab('dashboard')">
+            <span>📊 Benchmark Dashboard</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Research Stats Strip -->
+      <div class="stats-strip">
+        <div class="stat-card heart">
+          <div class="stat-icon">❤️</div>
+          <div class="stat-value">98.54%</div>
+          <div class="stat-label">Heart Disease Accuracy</div>
+          <div class="stat-subtext">RVFL model on 303 Cleveland clinical cases</div>
+        </div>
+        <div class="stat-card bladder">
+          <div class="stat-icon">🔬</div>
+          <div class="stat-value">86.54%</div>
+          <div class="stat-label">Bladder Cancer Accuracy</div>
+          <div class="stat-subtext">RVFL model on 1,336 clinical laboratory records</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-value">&lt; 14 ms</div>
+          <div class="stat-label">Inference Latency</div>
+          <div class="stat-subtext">Closed-form linear solution (no backprop)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📁</div>
+          <div class="stat-value">1,639+</div>
+          <div class="stat-label">Validated Patients</div>
+          <div class="stat-subtext">Multi-center clinical trial datasets evaluated</div>
+        </div>
+      </div>
+
+      <!-- Dual Disease Diagnostic Selector Cards -->
+      <div class="dual-disease-grid">
+        <div class="disease-card heart">
+          <div class="disease-card-header">
+            <span class="disease-badge">Cardiovascular CDSS</span>
+            <span style="font-weight: 700; color: #38bdf8;">Benchmark: 98.54%</span>
+          </div>
+          <h3>Heart Disease Diagnostic Studio</h3>
+          <p>
+            Evaluates 13 key cardiovascular markers including resting blood pressure, serum cholesterol, exercise ST segment depression (Oldpeak), resting electrocardiography, and fluoroscopic vessel calcification.
+          </p>
+          <div class="disease-meta-features">
+            <span class="feature-tag">Chest Pain (CP)</span>
+            <span class="feature-tag">ST Depression (Oldpeak)</span>
+            <span class="feature-tag">Resting ECG</span>
+            <span class="feature-tag">Thallium Defect</span>
+            <span class="feature-tag">Fluoroscopy Vessels</span>
+          </div>
+          <button class="btn-primary" data-action="goto-prediction" data-disease="heart">
+            Start Heart Screening →
+          </button>
+        </div>
+
+        <div class="disease-card bladder">
+          <div class="disease-card-header">
+            <span class="disease-badge">Urological Oncology CDSS</span>
+            <span style="font-weight: 700; color: #34d399;">Benchmark: 86.54%</span>
+          </div>
+          <h3>Bladder Cancer Diagnostic Studio</h3>
+          <p>
+            Analyzes clinical laboratory tests, urinalysis parameters, microscopic hematuria sediment, atypical urothelial cytopathology, and lifestyle carcinogen exposure (smoking pack-years).
+          </p>
+          <div class="disease-meta-features">
+            <span class="feature-tag">Gross / Micro Hematuria</span>
+            <span class="feature-tag">Smoking Exposure</span>
+            <span class="feature-tag">Atypical Epithelial Cells</span>
+            <span class="feature-tag">Serum Creatinine</span>
+            <span class="feature-tag">Alkaline Phosphatase</span>
+          </div>
+          <button class="btn-primary" data-action="goto-prediction" data-disease="bladder">
+            Start Bladder Screening →
+          </button>
+        </div>
+      </div>
+
+      <!-- Methodology Workflow Flowchart (Paper Figure 1) -->
+      <div class="workflow-section">
+        <div class="section-header">
+          <h2>RVFL Diagnostic Architecture & Workflow</h2>
+          <p>End-to-end data processing, randomized feature transformation, and explainable decision framework</p>
+        </div>
+
+        <div class="workflow-steps-grid">
+          <div class="workflow-step-card">
+            <div class="step-number">1</div>
+            <h4>Clinical Ingestion</h4>
+            <p>Collection of structured patient vitals, blood biochemical markers, and urinalysis.</p>
+            <div class="math-preview">D = D_train + D_test (80:20)</div>
+          </div>
+          <div class="workflow-step-card">
+            <div class="step-number">2</div>
+            <h4>Pre-processing</h4>
+            <p>Mean imputation for missing values and robust z-score standardization.</p>
+            <div class="math-preview">x_i' = (x_i - μ) / σ</div>
+          </div>
+          <div class="workflow-step-card">
+            <div class="step-number">3</div>
+            <h4>Randomized Hidden</h4>
+            <p>Random hidden layer weights with non-linear activation (ReLU / Tanh).</p>
+            <div class="math-preview">H = g(X · W + b)</div>
+          </div>
+          <div class="workflow-step-card">
+            <div class="step-number">4</div>
+            <h4>Skip Links & Poly</h4>
+            <p>Concatenates original inputs with hidden representations and polynomial expansion.</p>
+            <div class="math-preview">Z = [X, H, H²]</div>
+          </div>
+          <div class="workflow-step-card">
+            <div class="step-number">5</div>
+            <h4>Closed-Form Output</h4>
+            <p>Ridge regularization linear solution for ultra-fast, non-iterative convergence.</p>
+            <div class="math-preview">β = (ZᵀZ + λI)⁻¹ ZᵀY</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         SECTION 2: PREDICTION STUDIO (INTERACTIVE CDSS)
+         ==================================================================== -->
+    <section id="predictionView" class="page-view">
+      <div class="section-header">
+        <h2>Interactive Clinical Decision Support Studio</h2>
+        <p>Input patient laboratory parameters or load calibrated preset profiles to run the RVFL diagnosis.</p>
+      </div>
+
+      <!-- Disease Selector Tabs -->
+      <div class="disease-tabs-nav">
+        <button type="button" class="disease-tab-btn active heart" id="tabSelectHeart">
+          ❤️ Heart Disease (Cardiovascular)
+        </button>
+        <button type="button" class="disease-tab-btn bladder" id="tabSelectBladder">
+          🔬 Bladder Cancer (Urological Oncology)
+        </button>
+      </div>
+
+      <!-- Patient Header Strip -->
+      <div class="patient-header-bar">
+        <div class="patient-info-inputs">
+          <div class="input-mini-group">
+            <label>Patient Name</label>
+            <input type="text" id="patientNameInput" value="Eleanor Vance" placeholder="Enter patient name" />
+          </div>
+          <div class="input-mini-group">
+            <label>Patient ID / MRN</label>
+            <input type="text" id="patientIdInput" value="PT-2026-0812" placeholder="PT-XXXX-XXXX" />
+          </div>
+        </div>
+
+        <div class="preset-cases-selector">
+          <span>⚡ Fast Load Demo Case:</span>
+          <div id="presetChipsContainer" class="demo-chips-group">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Clinical Input Form Container -->
+      <div class="clinical-form-card">
+        <!-- Heart Form Fields Container -->
+        <div id="heartFormContainer">
+          <div class="form-grid" id="heartFormFields">
+            <!-- Dynamic Heart Fields -->
+          </div>
+        </div>
+
+        <!-- Bladder Form Fields Container -->
+        <div id="bladderFormContainer" style="display: none;">
+          <div class="form-grid" id="bladderFormFields">
+            <!-- Dynamic Bladder Fields -->
+          </div>
+        </div>
+
+        <div class="form-actions-bar">
+          <button type="button" class="btn-secondary" id="btnResetForm">
+            ↺ Reset Values
+          </button>
+          <button type="button" class="btn-primary btn-diagnose" id="btnRunDiagnosis">
+            🔬 Run RVFL Diagnostic Analysis
+          </button>
+        </div>
+      </div>
+
+      <!-- Diagnostic Results Showcase (Appears upon analysis) -->
+      <div class="diagnosis-results-card" id="diagnosisResultsCard">
+        <!-- Result Status Banner -->
+        <div class="result-status-banner healthy" id="resultStatusBanner">
+          <div class="status-text-side">
+            <span class="status-badge-chip" id="resultDiseaseBadge">Heart Disease</span>
+            <h3 id="resultHeading">Diagnostic Finding</h3>
+            <p id="resultRiskText" style="color: var(--text-secondary); font-size: 0.95rem;">
+              Assessed Risk Level: <strong style="color: #34d399;">Low (12.4%)</strong>
+            </p>
+          </div>
+
+          <div class="gauge-metric-side">
+            <div class="circular-gauge">
+              <svg class="gauge-svg" viewBox="0 0 100 100">
+                <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                <circle class="gauge-fill" id="gaugeCircleFill" cx="50" cy="50" r="40"></circle>
+              </svg>
+              <div class="gauge-text">
+                <span class="gauge-pct" id="gaugePctVal">98.5%</span>
+                <span class="gauge-label">Confidence</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-Model Consensus Grid -->
+        <div class="consensus-section">
+          <div class="consensus-header">
+            <h4>Multi-Model Validation & Consensus Grid</h4>
+            <span style="font-size: 0.8rem; color: #64748b;">Direct comparison with paper benchmark models</span>
+          </div>
+          <div class="consensus-grid" id="multiModelConsensusGrid">
+            <!-- Dynamic Model Consensus Cards -->
+          </div>
+        </div>
+
+        <!-- Explainable AI (XAI) Feature Impact Section -->
+        <div class="xai-section">
+          <div class="xai-header">
+            <h4>Explainable AI (XAI) Feature Impact Breakdown</h4>
+            <p>SHAP-approximated local attributions showing key biometric drivers of the diagnostic finding.</p>
+          </div>
+          <div class="features-impact-list" id="xaiFeaturesList">
+            <!-- Dynamic XAI bars -->
+          </div>
+        </div>
+
+        <!-- Clinical Action Plan -->
+        <div class="clinical-action-box" id="clinicalRecommendationBox">
+          <!-- Dynamic physician recommendations -->
+        </div>
+
+        <!-- Results Footer Actions -->
+        <div class="results-footer-actions">
+          <button type="button" class="btn-secondary" id="btnSaveRecord">
+            💾 Save to Patient Records
+          </button>
+          <button type="button" class="btn-primary" id="btnPrintReport">
+            🖨️ Print Clinical Diagnostic Report
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         SECTION 3: DASHBOARD & RESEARCH ANALYTICS
+         ==================================================================== -->
+    <section id="dashboardView" class="page-view">
+      <div class="section-header">
+        <h2>Clinical Analytics & Research Benchmarks</h2>
+        <p>Quantitative evaluation across 1,639+ clinical records as published in the research paper.</p>
+      </div>
+
+      <!-- Live Counters -->
+      <div class="stats-strip" style="margin-bottom: 2rem;">
+        <div class="stat-card">
+          <div class="stat-icon">🏥</div>
+          <div class="stat-value" id="statTotalScreenings">1,639</div>
+          <div class="stat-label">Total Screenings Evaluated</div>
+          <div class="stat-subtext">Clinical trial database records</div>
+        </div>
+        <div class="stat-card heart">
+          <div class="stat-icon">🫀</div>
+          <div class="stat-value" id="statHeartCases">303</div>
+          <div class="stat-label">Heart Disease Patients</div>
+          <div class="stat-subtext">Cleveland cardiovascular cohort</div>
+        </div>
+        <div class="stat-card bladder">
+          <div class="stat-icon">🧪</div>
+          <div class="stat-value" id="statBladderCases">1,336</div>
+          <div class="stat-label">Bladder Cancer Patients</div>
+          <div class="stat-subtext">Clinical lab & urinalysis records</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⚠️</div>
+          <div class="stat-value" id="statHighRiskRate">18 Cases</div>
+          <div class="stat-label">Recent High-Risk Screenings</div>
+          <div class="stat-subtext">Archived in local database</div>
+        </div>
+      </div>
+
+      <!-- Analytics Visualizer Grid -->
+      <div class="analytics-grid">
+        <!-- Comparative Accuracy Bar Chart -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3>Model Accuracy Comparison (Table II from Paper)</h3>
+            <span style="font-size: 0.78rem; color: #38bdf8; font-weight: 600;">RVFL Leads on Both Datasets</span>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="benchmarkChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Radar Complexity & Generalization Chart -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3>Architectural Performance Matrix</h3>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="radarChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <!-- Interactive ROC Curves -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3>Receiver Operating Characteristic (ROC) Curves</h3>
+            <div class="chart-toggle-pills">
+              <button type="button" class="chart-pill active" data-roc="heart">Heart RVFL (AUC 0.94)</button>
+              <button type="button" class="chart-pill" data-roc="bladder">Bladder RVFL (AUC 0.35)</button>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="rocChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Confusion Matrix Visualizer (Fig 4 & Fig 5) -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3>Confusion Matrix Analysis</h3>
+            <div class="chart-toggle-pills">
+              <button type="button" class="chart-pill active" data-cm="heart">Fig 4: Heart RVFL</button>
+              <button type="button" class="chart-pill" data-cm="bladder">Fig 5: Bladder RVFL</button>
+            </div>
+          </div>
+          <div id="confusionMatrixContainer">
+            <!-- Confusion Matrix rendered here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         SECTION 4: PATIENT RECORDS (DATABASE HISTORY)
+         ==================================================================== -->
+    <section id="historyView" class="page-view">
+      <div class="section-header">
+        <h2>Archived Clinical Diagnostic Records</h2>
+        <p>Searchable electronic medical records (EMR) archived during clinical screening sessions.</p>
+      </div>
+
+      <div class="history-container">
+        <div class="history-toolbar">
+          <div class="search-box">
+            <input type="text" id="historySearchInput" placeholder="🔍 Search by Patient ID, Name, or Disease..." oninput="App.loadHistory()" />
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn-secondary" onclick="App.loadHistory()">
+              🔄 Refresh List
+            </button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Patient ID</th>
+                <th>Patient Name</th>
+                <th>Demographics</th>
+                <th>Disease Focus</th>
+                <th>Assessed Risk</th>
+                <th>RVFL Conf</th>
+                <th>Examination Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody">
+              <!-- Loaded from SQLite via API -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         SECTION 5: ABOUT RESEARCH PAPER & AUTHORS
+         ==================================================================== -->
+    <section id="aboutView" class="page-view">
+      <div class="about-paper-card">
+        <div class="paper-header-block">
+          <div class="paper-badge">Original Research Paper Presentation</div>
+          <h1 class="paper-title-main">
+            Randomized Explainable Machine Learning Models for Efficient Medical Diagnosis
+          </h1>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            Investigating Random Vector Functional Links (RVFL) for non-iterative, ultra-fast diagnosis of Bladder Cancer and Cardiovascular Disease.
+          </p>
+        </div>
+
+        <!-- Authors Grid -->
+        <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem;">Research Authors & Affiliations</h3>
+        <div class="authors-grid">
+          <div class="author-pill-card">
+            <div class="author-avatar-initial">MM</div>
+            <div>
+              <div class="author-name">M. Mounika</div>
+              <div class="author-dept">Dept. of CSE, Narasaraopeta Engineering College</div>
+              <div class="author-email">medurimounika05@gmail.com</div>
+            </div>
+          </div>
+
+          <div class="author-pill-card" style="border-color: var(--primary);">
+            <div class="author-avatar-initial" style="background: linear-gradient(135deg, #0ea5e9, #38bdf8);">PR</div>
+            <div>
+              <div class="author-name">Pavani Ravulapalli</div>
+              <div class="author-dept">Dept. of CSE, Narasaraopeta Engineering College</div>
+              <div class="author-email">pavaniravulapalli2005@gmail.com</div>
+            </div>
+          </div>
+
+          <div class="author-pill-card">
+            <div class="author-avatar-initial">KK</div>
+            <div>
+              <div class="author-name">Karthik Kama</div>
+              <div class="author-dept">Dept. of CSE, Narasaraopeta Engineering College</div>
+              <div class="author-email">kamakarthik98@gmail.com</div>
+            </div>
+          </div>
+
+          <div class="author-pill-card">
+            <div class="author-avatar-initial">PM</div>
+            <div>
+              <div class="author-name">Pavani Merugu</div>
+              <div class="author-dept">Dept. of CSD, Vardhaman College of Engineering</div>
+              <div class="author-email">mpavani734@gmail.com</div>
+            </div>
+          </div>
+
+          <div class="author-pill-card">
+            <div class="author-avatar-initial">VK</div>
+            <div>
+              <div class="author-name">V. Keerthii</div>
+              <div class="author-dept">Dept. of CSE, GRIET, Hyderabad</div>
+              <div class="author-email">keerthiv@griet.ac.in</div>
+            </div>
+          </div>
+
+          <div class="author-pill-card">
+            <div class="author-avatar-initial">SM</div>
+            <div>
+              <div class="author-name">Dr. Sireesha Moturi</div>
+              <div class="author-dept">Faculty Guide, Dept. of CSE, NEC</div>
+              <div class="author-email">sireeshamoturi@gmail.com</div>
+            </div>
+          </div>
+
+          <div class="author-pill-card">
+            <div class="author-avatar-initial">BJ</div>
+            <div>
+              <div class="author-name">B. Jyothi</div>
+              <div class="author-dept">Dept. of CSE, Narasaraopeta Engineering College</div>
+              <div class="author-email">jyothi.jay16@gmail.com</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Abstract Box -->
+        <div class="abstract-box">
+          <h4>Paper Abstract</h4>
+          <p>
+            Diagnosis of the disease correctly and effectively is a primary consideration in the prevailing healthcare system especially in cases of emergency and urgent conditions. In the current paper, a proposed scheme is introduced based on the Random Vector Functional Links (RVFL) machine learning model when diagnosing two diseases: bladder cancer and heart disease, on the basis of available clinical laboratory and patient information. The proposed methodology leverages the RVFL method since it is fast to train and its generalization ability is excellent as it is achieved through randomizing the properties of the hidden representation and the direct connection between the input and output node. As observed, the obtained maximum accuracy of the proposed RVFL model is 86.54 percent in the case of the diagnosis of the bladder cancer and 98.54 percent in the case of the diagnosis of the heart disease, proving that RVFL is an effective, correct, and reliable solution for clinical disease diagnosis.
+          </p>
+        </div>
+
+        <!-- Mathematical Foundations Grid (Paper Equations 1-7) -->
+        <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem;">Mathematical Formulation of the Proposed Architecture</h3>
+        <div class="math-equations-grid">
+          <div class="math-card">
+            <h5>Equation 1: Mean Imputation</h5>
+            <div class="math-formula-box">x_i = (1 / n) * Σ x_j  (for missing values)</div>
+            <p>Handles missing clinical attributes without introducing bias.</p>
+          </div>
+
+          <div class="math-card">
+            <h5>Equation 2: Feature Standardization</h5>
+            <div class="math-formula-box">x_i' = (x_i - μ) / σ</div>
+            <p>Standardizes variable scales to enhance numerical stability.</p>
+          </div>
+
+          <div class="math-card">
+            <h5>Equation 4-5: Activation Functions</h5>
+            <div class="math-formula-box">g(x) = max(0, x)  |  g(x) = tanh(x)</div>
+            <p>Non-linear mapping applied across randomized hidden weights.</p>
+          </div>
+
+          <div class="math-card">
+            <h5>Equation 6: Ridge Regularization Term</h5>
+            <div class="math-formula-box">min ||Zβ - Y||² + λ ||β||²</div>
+            <p>Regularization penalty ensures optimal generalization and prevents overfitting.</p>
+          </div>
+
+          <div class="math-card">
+            <h5>Equation 7: Decision Rule on Classification</h5>
+            <div class="math-formula-box">ŷ = 1 if f(x) ≥ τ, else 0  (threshold τ = 0.5)</div>
+            <p>Clinical decision boundary rule for final diagnostic classification.</p>
+          </div>
+        </div>
+
+        <!-- Citation Box -->
+        <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.25rem;">
+          <h5 style="color: #38bdf8; font-size: 0.9rem; font-weight: 700; margin-bottom: 0.5rem;">BibTeX Academic Citation</h5>
+          <pre style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #94a3b8; overflow-x: auto;">
+@article{mounika2026randomized,
+  title={Randomized Explainable Machine Learning Models for Efficient Medical Diagnosis},
+  author={Mounika, M. and Ravulapalli, Pavani and Kama, Karthik and Merugu, Pavani and Keerthii, V. and Moturi, Sireesha and Jyothi, B.},
+  journal={Department of Computer Science and Engineering, Narasaraopeta Engineering College},
+  year={2026}
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       AUTHENTICATION MODAL (LOGIN & SIGNUP)
+       ==================================================================== -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalAuthTitle">Research Portal</h3>
+        <button type="button" class="btn-close-modal" id="btnCloseAuthModal">×</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" id="authTabLogin">Sign In</button>
+        <button type="button" class="auth-tab-btn" id="authTabSignup">Create Account</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- 1-Click Demo Logins -->
+        <div class="demo-login-strip">
+          <p>⚡ 1-Click Demo Accounts (Paper Authors):</p>
+          <div class="demo-chips-group">
+            <button type="button" class="demo-btn-chip" data-user="pavani_r" data-pass="admin123">
+              Pavani Ravulapalli (Author)
+            </button>
+            <button type="button" class="demo-btn-chip" data-user="mounika_m" data-pass="admin123">
+              M. Mounika (Lead Author)
+            </button>
+            <button type="button" class="demo-btn-chip" data-user="karthik_k" data-pass="research123">
+              Karthik Kama (Author)
+            </button>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm">
+          <div class="form-group">
+            <label>Username or Email</label>
+            <input type="text" id="loginUsername" value="pavani_r" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="loginPassword" value="admin123" required />
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 0.75rem;">
+            Sign In to Research Workspace
+          </button>
+        </form>
+
+        <!-- Signup Form -->
+        <form id="signupForm" style="display: none;">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="regFullName" placeholder="e.g. Pavani Ravulapalli" required />
+          </div>
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="regUsername" placeholder="username" required />
+          </div>
+          <div class="form-group">
+            <label>Institutional Email</label>
+            <input type="email" id="regEmail" placeholder="researcher@college.edu" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="regPassword" required />
+          </div>
+          <div class="form-group">
+            <label>Role</label>
+            <select id="regRole">
+              <option value="Research Author">Research Author</option>
+              <option value="Student Researcher">Student Researcher</option>
+              <option value="ML / Frontend Developer">ML / Frontend Developer</option>
+              <option value="Faculty Guide">Faculty Guide</option>
+              <option value="Medical Reviewer">Medical Reviewer</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>College / Institution</label>
+            <input type="text" id="regInstitution" value="Narasaraopeta Engineering College" />
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 0.75rem;">
+            Create Research Account
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ====================================================================
+       FLOATING AI CHATBOT ASSISTANT
+       ==================================================================== -->
+  <button type="button" class="chatbot-fab" id="chatbotFab" title="Ask RVFL Research & Clinical Assistant">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+    <span>RVFL Assistant</span>
+  </button>
+
+  <div class="chatbot-panel" id="chatbotPanel" aria-label="RVFL Research Assistant">
+    <div class="chatbot-header">
+      <div class="chatbot-header-info">
+        <div class="chatbot-avatar">AI</div>
+        <div>
+          <h4>CardioBladd RVFL Assistant</h4>
+          <span><span class="pulse-dot" style="display:inline-block;margin-right:5px;"></span>Paper & Diagnosis Guide</span>
+        </div>
+      </div>
+      <div class="chatbot-header-actions">
+        <button type="button" id="btnClearChatbot" title="Clear conversation">↺</button>
+        <button type="button" id="btnCloseChatbot" title="Close assistant">×</button>
+      </div>
+    </div>
+
+    <div class="chatbot-messages" id="chatbotMessages"></div>
+
+    <div class="chatbot-suggestions" id="chatbotSuggestions"></div>
+
+    <form class="chatbot-input-bar" id="chatbotForm">
+      <input type="text" id="chatbotInput" placeholder="Ask about RVFL, accuracy, biomarkers..." autocomplete="off" />
+      <button type="submit" class="btn-primary chatbot-send-btn" title="Send">➤</button>
+    </form>
+  </div>
+
+  <!-- Custom Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/report.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>
